@@ -4,6 +4,31 @@ updates:
   directory: /
   schedule:
     interval: daily
+  open-pull-requests-limit: 10
+  assignees:
+  - jsoehner
+  commit-message:
+    prefix: ci(deps)
+  groups:
+    gha-minor-and-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: docker-compose
+  directory: /spire_setup
+  schedule:
+    interval: weekly
   open-pull-requests-limit: 5
   assignees:
   - jsoehner
+  commit-message:
+    prefix: chore(docker)
+  groups:
+    docker-compose-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
